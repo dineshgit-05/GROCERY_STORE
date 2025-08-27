@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>pandian Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/css/bootstrap.min.css">
+  <style>
+    body{background:url('/static/supermarket.jpg') no-repeat center center fixed;background-size:cover;min-height:100vh;margin:0;padding:0}
+    .home-container{background:rgba(255,255,255,0.9);border-radius:16px;box-shadow:0 4px 32px rgba(0,0,0,0.12);margin:80px auto;max-width:600px;padding:40px;text-align:center}
+    .nav-card{background:rgba(255,255,255,0.8);border-radius:12px;padding:30px;margin:20px 0;text-decoration:none;color:inherit;display:block;border:2px solid transparent}
+    .nav-card:hover{text-decoration:none;color:inherit;border-color:#007bff}
+    .nav-card h3{color:#333;margin-bottom:10px;font-size:1.5rem}
+    .nav-card p{color:#666;margin:0}
+    .icon{font-size:1.5rem;margin-bottom:5px;display:block}
+  </style>
+</head>
+<body>
+  <div class="home-container">
+    <h1 class="mb-4">pandian Store</h1>
+    <p class="lead mb-5">Welcome to your pandian stor dashboard</p>
+    
+    <a href="/products" class="nav-card">
+      <span class="icon">🛍️</span>
+      <h3>Manage Products</h3>
+      <p>Add, edit, and delete products.</p>
+    </a>
+    
+    <a href="#" class="nav-card" id="placeOrderBtn">
+      <span class="icon">📝</span>
+      <h3>Place New Order</h3>
+      <p>Create a new customer order.</p>
+    </a>
+    
+    <a href="/orders" class="nav-card">
+      <span class="icon">📋</span>
+      <h3>Order List</h3>
+      <p>View all orders and order details.</p>
+    </a>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Place New Order</h4>
+          <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <form id="orderForm">
+            <div class="form-group">
+              <label for="customerName">Customer Name</label>
+              <input type="text" class="form-control" id="customerName" required>
+            </div>
+            <div id="orderItems">
+              <div class="order-item mb-3">
+                <div class="row">
+                  <div class="col-md-4">
+                    <label>Product</label>
+                    <select class="form-control product-select" required></select>
+                  </div>
+                  <div class="col-md-2">
+                    <label>Price</label>
+                    <input type="number" class="form-control product-price" readonly>
+                  </div>
+                  <div class="col-md-2">
+                    <label>Quantity</label>
+                    <input type="number" class="form-control product-qty" min="1" value="1" required>
+                  </div>
+                  <div class="col-md-3">
+                    <label>Total</label>
+                    <input type="number" class="form-control item-total" readonly>
+                  </div>
+                  <div class="col-md-1">
+                    <label>&nbsp;</label>
+                    <button type="button" class="btn btn-danger btn-sm remove-item">×</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary mb-3" id="addOrderItem">Add Item</button>
+            <div class="row">
+              <div class="col-md-9 text-right"><strong>Grand Total:</strong></div>
+              <div class="col-md-3"><input type="number" class="form-control" id="grandTotal" readonly></div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveOrder">Save Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bill Modal -->
+  <div class="modal fade" id="billModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">📄 Order Bill</h4>
+          <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-center mb-4">
+            <h3>Grocery Store</h3>
+            <p>Thank you for your order!</p>
+          </div>
+          <div class="row mb-3">
+            <div class="col-6"><strong>Order ID:</strong> <span id="billOrderId"></span></div>
+            <div class="col-6"><strong>Date:</strong> <span id="billDate"></span></div>
+          </div>
+          <div class="mb-3"><strong>Customer:</strong> <span id="billCustomer"></span></div>
+          <table class="table table-bordered">
+            <thead>
+              <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+            </thead>
+            <tbody id="billItems"></tbody>
+          </table>
+          <div class="text-right">
+            <h4><strong>Grand Total: $<span id="billGrandTotal"></span></strong></h4>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" onclick="printBill()">🖨️ Print</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/home.js"></script>
+</body>
+</html>
